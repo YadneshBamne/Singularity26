@@ -1,0 +1,26 @@
+/* section:prices: from the HTML version's <style data-8b-part="section:prices"> block */
+@layer template.sections {
+#prices { padding: var(--space-1) 0; background: var(--color-2); color: var(--color-1); }
+#prices :focus-visible { outline-color: var(--color-1); }
+#prices .pr-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+#prices .pr-head { position: relative; display: grid; gap: 24px; }
+#prices .pr-head .m-text-2 { font-size: clamp(40px, 4.8vw, 72px); max-width: 10ch; }
+#prices .pr-head > .m-text { max-width: 40ch; }
+#prices .pr-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; padding: 22px 24px; border-radius: var(--radius-1) var(--radius-1) var(--radius-1) var(--radius-3); background: var(--color-5); color: var(--color-2); }
+#prices .pr-note .m-shape-6 { --m-shape-size: 26px; margin-top: 2px; }
+#prices .pr-accent { position: absolute; pointer-events: none; }
+#prices .pr-accent--a { --m-shape-size: 52px; right: 6%; top: 4px; background: var(--color-7); }
+#prices .pr-accent--b { --m-shape-size: 40px; right: 26%; bottom: -70px; background: var(--color-10); }
+#prices .pr-ledger { padding: clamp(10px, 1.6vw, 20px) clamp(20px, 3vw, 40px); }
+#prices .pr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1.5px solid var(--color-2); }
+#prices .pr-row:last-child { border-bottom: 0; }
+#prices .pr-row dt { grid-column: 1; }
+#prices .pr-row .m-text-3 { font-size: 20px; }
+#prices .pr-row .m-text-4 { grid-column: 1; }
+#prices .pr-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-1); font-size: 22px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+#prices .pr-price small { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+@media (max-width: 900px) {
+  #prices .pr-grid { grid-template-columns: 1fr; }
+  #prices .pr-accent--b { display: none; }
+}
+}

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.checks/shots*/
+.checks/*.txt
+.env*
+!.env.example
+.claude/
+AGENTS.md
+CLAUDE.md

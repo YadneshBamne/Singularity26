@@ -1,0 +1,6 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+.wrap { width: min(100% - 2 * var(--space-2), 1216px); margin-inline: auto; }
+.section-head { display: grid; justify-items: center; gap: 22px; text-align: center; }
+.section-head .m-text { max-width: 560px; }
+}

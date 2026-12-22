@@ -1,0 +1,11 @@
+/* Dashboard pages: the landing page's palette with the brown as background. Layered so Tailwind classes win. */
+@layer template.sections {
+  .ops { min-height: 100vh; background: var(--color-2); color: var(--color-1); font-family: var(--font-1); font-size: 14px; line-height: 1.4; }
+  .ops :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+  .ops :is(button, select, textarea) { font: inherit; }
+  .ops button { border: 0; cursor: pointer; }
+  .ops button:disabled { cursor: default; opacity: .5; }
+  .ops :focus-visible { outline: 3px solid var(--color-7); outline-offset: 2px; }
+  .ops .leaflet-container { font-family: var(--font-1); }
+  .sp-pin { display: grid; place-items: center; border: 2px solid var(--color-1); border-radius: 50% 50% 8px 8px; color: var(--color-2); font: 500 12px var(--font-1); }
+}

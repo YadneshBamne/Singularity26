@@ -57,7 +57,7 @@ export default function Shell({ view }: { view: View }) {
     <main className="ops pb-24">
       <header className="flex flex-wrap items-center gap-3 px-3 py-3">
         <a href="/" className="flex items-center gap-2 text-lg font-medium text-neutral no-underline">
-          <span className="m-shape [--m-shape-size:20px] !bg-tertiary" aria-hidden="true" />swarnapath
+          <img src="/icon.svg" alt="" width={32} height={32} />swarnapath
         </a>
         <nav aria-label="Role" className="flex flex-wrap gap-1 rounded-full bg-[#2e1a15] p-1">
           {VIEWS.map(([id, label]) => (

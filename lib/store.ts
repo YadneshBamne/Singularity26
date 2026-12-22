@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { city } from '../config/cities';
-import { rank, straightRoute, etaFor, type Ranked, type Route } from './engine';
+import { rank, etaFor, type Ranked, type Route } from './engine';
 import { getRoute } from './routing';
 import { supabase } from './supabase';
 import { parseTriage, SAMPLES, smsPayload } from './triage';
@@ -66,7 +66,7 @@ export const statusText = (d: Dispatch, now = Date.now()) =>
 
 /** Point along the route at fraction f. */
 export function along(path: LatLng[], f: number): LatLng {
-  const lengths = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i]![0], p[1] - path[i]![1]));
+  const lengths = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i]![0], (p[1] - path[i]![1]) * Math.cos(p[0] * Math.PI / 180)));
   let left = f * lengths.reduce((a, b) => a + b, 0);
   for (let i = 0; i < lengths.length; i++) {
     if (left <= lengths[i]!) {
@@ -96,7 +96,7 @@ export async function dispatch(hospitalId: string, from?: Point, divertedFrom?: 
   const s = read();
   const h = s.hospitals.find((x) => x.id === hospitalId)!;
   const start = from ?? s.pickup;
-  const route = s.offline ? straightRoute(start, h) : await getRoute(city, start, h, s.monsoon);
+  const route = await getRoute(city, start, h, s.monsoon, s.time); // cached, so it also works with no signal
   const now = read();
   let hospitals = now.hospitals;
   const old = now.dispatch;
@@ -111,6 +111,10 @@ export async function dispatch(hospitalId: string, from?: Point, divertedFrom?: 
   });
 }
 
+export async function routesFor(s: State, from: Point = s.pickup): Promise<Record<string, Route>> {
+  return Object.fromEntries(await Promise.all(s.hospitals.map(async (h) => [h.id, await getRoute(city, from, h, s.monsoon, s.time)] as const)));
+}
+
 export function rankNow(s: State, routes?: Record<string, Route>, pickup: Point = s.pickup) {
   return rank({ city, hospitals: s.hospitals, pickup, type: s.type, time: s.time, monsoon: s.monsoon, now: Date.now(), routes });
 }
@@ -123,7 +127,8 @@ export async function divert(hospitalId: string) {
   if (!d || d.hospitalId !== hospitalId || progress(d, Date.now()) >= 1) return set({ hospitals: full });
   const [lat, lng] = along(d.route.path, progress(d, Date.now()));
   commit({ ...s, hospitals: full, dispatch: { ...d, released: true } });
-  const next = rankNow(read(), undefined, { lat, lng }).find((r) => r.eligible);
+  const routes = await routesFor(read(), { lat, lng });
+  const next = rankNow(read(), routes, { lat, lng }).find((r) => r.eligible);
   if (next) await dispatch(next.h.id, { lat, lng }, s.hospitals.find((h) => h.id === hospitalId)!.short);
 }
 
@@ -139,7 +144,7 @@ export const reset = () => commit(fresh());
 export async function heroDemo() {
   commit({ ...fresh(), pickup: city.pickups.find((p) => p.id === 'kurla')!, time: 'evening', monsoon: true });
   voiceInput(SAMPLES.stroke);
-  const best = rankNow(read())[0]!;
+  const best = rankNow(read(), await routesFor(read()))[0]!;
   await dispatch(best.h.id);
 }
 
@@ -173,22 +178,16 @@ export function useNow() {
   return now;
 }
 
-/** Instant estimate first, then street routes for the hospitals on screen. */
-export function useRanked(s: State): { ranked: Ranked[]; routes: Record<string, Route> } {
+/** Road routes to every hospital, so every time shown on screen matches the line on the map. */
+export function useRanked(s: State): { ranked: Ranked[]; routes: Record<string, Route>; loading: boolean } {
+  const key = `${s.pickup.lat},${s.pickup.lng},${s.monsoon},${s.time}`;
   const [fetched, setFetched] = useState<{ key: string; routes: Record<string, Route> }>({ key: '', routes: {} });
-  const key = `${s.pickup.lat},${s.pickup.lng},${s.monsoon}`;
-  const routes = fetched.key === key ? fetched.routes : {};
-  const ranked = rankNow(s, routes);
-  const nearest = [...ranked].sort((a, b) => a.distKm - b.distKm)[0]!;
-  const want = [...ranked.slice(0, 3), nearest].map((r) => r.h).filter((h) => !routes[h.id]);
-  const wantKey = want.map((h) => h.id).join();
   useEffect(() => {
-    if (!wantKey || s.offline) return;
     let live = true;
-    void Promise.all(want.map(async (h) => [h.id, await getRoute(city, s.pickup, h, s.monsoon)] as const)).then((got) => {
-      if (live) setFetched((f) => ({ key, routes: { ...(f.key === key ? f.routes : {}), ...Object.fromEntries(got) } }));
-    });
+    void routesFor(s).then((routes) => { if (live) setFetched({ key, routes }); });
     return () => { live = false; };
-  }, [key, wantKey, s.offline]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { ranked, routes };
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const loading = fetched.key !== key;
+  const routes = loading ? {} : fetched.routes;
+  return { ranked: rankNow(s, routes), routes, loading };
 }

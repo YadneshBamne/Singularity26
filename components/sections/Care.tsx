@@ -41,7 +41,7 @@ export default function Care() {
               <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/ER_room_doctors_share_skills_with_New_York_Army_National_Guard_medics_140805-A-LS130-016.jpg/960px-ER_room_doctors_share_skills_with_New_York_Army_National_Guard_medics_140805-A-LS130-016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" width="960" height="706" alt="Paramedics practising care on a patient" loading="lazy" />
             </div>
             <div className="ca-text">
-              <h3 className="m-text-3">Voice triage</h3>
+              <h3 className="m-text-3">Just say it</h3>
               <p className="m-text">Spoken symptoms and vitals become emergency type, age bracket and priority.</p>
             </div>
             <p className="ca-note m-text-4"><span className="m-shape-4" aria-hidden="true" />English, Hindi, Marathi</p>
@@ -53,7 +53,7 @@ export default function Care() {
               <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/An_intensive_care_unit_in_a_hospital._Wellcome_L0075034.jpg/960px-An_intensive_care_unit_in_a_hospital._Wellcome_L0075034.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" width="960" height="956" alt="An empty intensive care bed" loading="lazy" />
             </div>
             <div className="ca-text">
-              <h3 className="m-text-3">Bed soft-lock</h3>
+              <h3 className="m-text-3">Bed held for you</h3>
               <p className="m-text">The chosen bed is held while the ambulance travels and released if it diverts.</p>
             </div>
             <p className="ca-note m-text-4"><span className="m-shape-3" aria-hidden="true" />15 minute hold</p>
@@ -78,7 +78,7 @@ export default function Care() {
             </div>
             <div className="ca-text">
               <h3 className="m-text-3">Offline fallback</h3>
-              <p className="m-text">In a tunnel the cached route keeps guiding and the pre-alert goes out as one short SMS.</p>
+              <p className="m-text">In a tunnel the cached route keeps guiding and the hospital gets one short text message.</p>
             </div>
             <p className="ca-note m-text-4"><span className="m-shape-5" aria-hidden="true" />Under 160 characters</p>
           </li>

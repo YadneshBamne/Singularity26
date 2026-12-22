@@ -8,7 +8,7 @@ export default function ContactForm() {
           <option value="kurla">Kurla (LBS Marg)</option>
           <option value="andheri">Andheri (JVLR)</option>
           <option value="dadar">Dadar TT</option>
-          <option value="sion-panvel">Sion-Panvel corridor</option>
+          <option value="sion-panvel">Sion-Panvel road</option>
           <option value="thane">Thane West</option>
         </select>
       </label>

@@ -1,11 +1,20 @@
-/* Dashboard pages: the landing page's palette with the brown as background. Layered so Tailwind classes win. */
+/* App pages: the landing page's cream, brown and coral. Layered so Tailwind classes win. */
 @layer template.sections {
-  .ops { min-height: 100vh; background: var(--color-2); color: var(--color-1); font-family: var(--font-1); font-size: 14px; line-height: 1.4; }
+  .ops { min-height: 100dvh; background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 15px; line-height: 1.4; }
   .ops :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
-  .ops :is(button, select, textarea) { font: inherit; }
+  .ops :is(button, select) { font: inherit; }
   .ops button { border: 0; cursor: pointer; }
   .ops button:disabled { cursor: default; opacity: .5; }
-  .ops :focus-visible { outline: 3px solid var(--color-7); outline-offset: 2px; }
-  .ops .leaflet-container { font-family: var(--font-1); }
-  .sp-pin { display: grid; place-items: center; border: 2px solid var(--color-1); border-radius: 50% 50% 8px 8px; color: var(--color-2); font: 500 12px var(--font-1); }
+  .ops :focus-visible { outline: 3px solid var(--color-2); outline-offset: 2px; }
+  .ops .mapboxgl-map { font-family: var(--font-1); }
+  .ops .mapboxgl-ctrl button { cursor: pointer; }
 }
+/* Map markers are created outside React, so they are styled here. */
+.sp-hosp, .sp-patient, .sp-flood { padding: 4px 9px; border: 2px solid #fff; border-radius: 999px; background: var(--color-3); color: var(--color-2); font: 500 12px var(--font-1); white-space: nowrap; box-shadow: 0 2px 6px rgb(0 0 0 / .3); cursor: pointer; }
+.sp-hosp b { font-weight: 700; }
+.sp-hosp.is-yes { background: var(--color-9); }
+.sp-hosp.is-no { background: #ffd9d4; color: #b42318; }
+.sp-hosp.is-chosen { z-index: 2; padding: 7px 14px; background: var(--color-5); font-size: 14px; }
+.sp-patient { z-index: 3; background: var(--color-2); color: var(--color-1); }
+.sp-flood { background: #0b3d91; color: #fff; cursor: default; }
+.sp-amb { z-index: 4; display: grid; place-items: center; width: 46px; height: 46px; border: 3px solid var(--color-5); border-radius: 50%; background: #fff; font-size: 24px; box-shadow: 0 3px 10px rgb(0 0 0 / .4); }

@@ -18,7 +18,6 @@ export type City = {
   id: string; name: string; center: LatLng; hospitals: Hospital[];
   pickups: (Point & { id: string; name: string })[];
   floods: { name: string; points: LatLng[] }[];
-  corridors: { name: string; points: LatLng[] }[];
   traffic: Record<TimeOfDay, number>;
 };
 

@@ -18,11 +18,9 @@ export default function Footer() {
         <nav className="ft-col" aria-label="Demo">
           <p className="m-text-4">Demo</p>
           {" "}
-          <a className="m-link-2" href="/command">Command view</a>
+          <a className="m-link-2" href="/command">Find a hospital</a>
           {" "}
-          <a className="m-link-2" href="/crew">Ambulance crew</a>
-          {" "}
-          <a className="m-link-2" href="/er">Hospital ER</a>
+          <a className="m-link-2" href="/er">Hospital desk</a>
         </nav>
         <nav className="ft-col" aria-label="About">
           <p className="m-text-4">About</p>

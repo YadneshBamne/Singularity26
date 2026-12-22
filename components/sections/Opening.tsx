@@ -56,7 +56,7 @@ export default function Opening() {
                 <span className="m-shape-2 op-step__mark" aria-hidden="true" />
               </div>
               <h3 className="m-text-3">Speak the symptoms</h3>
-              <p className="m-text">The crew taps the mic and talks in English, Hindi or Marathi. Speech becomes a triage card, hands stay on the patient.</p>
+              <p className="m-text">The crew taps the mic and talks in English, Hindi or Marathi. Speech becomes a short medical summary, hands stay on the patient.</p>
             </li>
             <li className="op-step">
               <div className="op-step__top">
@@ -72,7 +72,7 @@ export default function Opening() {
                 <span className="m-shape-5 op-step__mark" aria-hidden="true" />
               </div>
               <h3 className="m-text-3">Hold the bed</h3>
-              <p className="m-text">Dispatch soft-locks a bed for 15 minutes, so two ambulances do not race for the last one.</p>
+              <p className="m-text">Sending the ambulance holds a bed for 15 minutes, so two ambulances do not race for the last one.</p>
             </li>
             <li className="op-step">
               <div className="op-step__top">

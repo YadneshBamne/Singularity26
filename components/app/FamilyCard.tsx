@@ -1,6 +1,6 @@
 export default function FamilyCard({ hospital, status, mins, link }: { hospital: string; status: string; mins: number; link?: string }) {
   return (
-    <div className="rounded-[140px_140px_32px_32px] bg-neutral px-6 pt-12 pb-6 text-center text-primary">
+    <div className="rounded-[140px_140px_32px_32px] bg-surface px-6 pt-12 pb-6 text-center text-primary">
       <p className="text-sm text-secondary">Your family member is going to</p>
       <p className="mt-1 text-2xl font-medium">{hospital}</p>
       <p className="mt-4 text-6xl font-medium">{mins > 0 ? mins : '✓'}</p>

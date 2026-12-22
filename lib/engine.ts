@@ -1,14 +1,14 @@
 import type { City, EmergencyType, Hospital, LatLng, Point, TimeOfDay } from './types.ts';
 
 export const EMERGENCIES: Record<EmergencyType, { label: string; needs: [string, (h: Hospital) => boolean][]; prep: string[] }> = {
-  stroke: { label: 'Stroke', prep: ['Activate Stroke Code', 'Prep CT bay', 'Alert neurologist'],
-    needs: [['CT scan', (h) => h.ct], ['On-duty neurologist', (h) => h.neuro], ['ICU bed', (h) => h.icu > 0]] },
-  cardiac: { label: 'Cardiac Arrest', prep: ['Activate Cath Lab', 'Alert cardiologist', 'Ready defibrillator'],
-    needs: [['Cath lab', (h) => h.cathlab], ['On-duty cardiologist', (h) => h.cardio], ['ICU bed', (h) => h.icu > 0]] },
-  trauma: { label: 'Major Trauma', prep: ['Activate trauma team', 'Cross-match blood', 'Clear OT'],
-    needs: [['Operation theatre', (h) => h.ot], ['Trauma team', (h) => h.trauma], ['Blood bank', (h) => h.blood], ['Ventilator', (h) => h.vent > 0]] },
-  obstetric: { label: 'Obstetric Emergency', prep: ['Alert OB-GYN', 'Prep OT', 'Ready NICU and blood'],
-    needs: [['OB-GYN', (h) => h.obgyn], ['Operation theatre', (h) => h.ot], ['NICU or blood bank', (h) => h.nicu || h.blood]] },
+  stroke: { label: 'Stroke', prep: ['Alert the stroke team', 'Keep the CT scan free', 'Call the neurologist'],
+    needs: [['CT scan', (h) => h.ct], ['Neurologist on duty', (h) => h.neuro], ['Intensive care bed', (h) => h.icu > 0]] },
+  cardiac: { label: 'Cardiac Arrest', prep: ['Open the cath lab', 'Call the heart doctor', 'Keep the defibrillator ready'],
+    needs: [['Heart procedure room (cath lab)', (h) => h.cathlab], ['Heart doctor on duty', (h) => h.cardio], ['Intensive care bed', (h) => h.icu > 0]] },
+  trauma: { label: 'Major Trauma', prep: ['Alert the injury team', 'Arrange blood', 'Clear an operation theatre'],
+    needs: [['Operation theatre', (h) => h.ot], ['Injury (trauma) team', (h) => h.trauma], ['Blood bank', (h) => h.blood], ['Breathing machine', (h) => h.vent > 0]] },
+  obstetric: { label: 'Obstetric Emergency', prep: ['Call the pregnancy specialist', 'Keep an operation theatre ready', 'Ready newborn care and blood'],
+    needs: [['Pregnancy specialist', (h) => h.obgyn], ['Operation theatre', (h) => h.ot], ['Newborn care or blood bank', (h) => h.nicu || h.blood]] },
 };
 
 export function km(a: Point, b: Point) {
@@ -43,13 +43,7 @@ export function floodsOnPath(path: LatLng[], city: City) {
   return city.floods.filter((f) => dense.some((p) => inPolygon(p, f.points))).map((f) => f.name);
 }
 
-function corridorShare(path: LatLng[], city: City) {
-  const lines = city.corridors.flatMap((c) => densify(c.points));
-  const dense = densify(path);
-  return dense.filter((p) => lines.some((l) => km(pt(p), pt(l)) < 0.4)).length / dense.length;
-}
-
-export type Route = { path: LatLng[]; km: number; freeMins: number; source: 'osrm' | 'straight' };
+export type Route = { path: LatLng[]; km: number; freeMins: number; source: 'mapbox' | 'straight'; congestion?: string[] };
 
 export const straightRoute = (from: Point, to: Point): Route => {
   const d = km(from, to) * 1.35;
@@ -58,10 +52,10 @@ export const straightRoute = (from: Point, to: Point): Route => {
 
 /** Traffic, time-of-day and flood adjusted minutes. */
 export function etaFor(route: Route, city: City, time: TimeOfDay, monsoon: boolean) {
-  const base = city.traffic[time];
-  const corridor = time === 'off' ? 0 : corridorShare(route.path, city) * 0.35;
   const flooded = monsoon ? floodsOnPath(route.path, city) : [];
-  const mins = route.freeMins * (base + corridor) * (monsoon ? 1.15 : 1) * (flooded.length ? 2.5 : 1) + (flooded.length ? 8 : 0);
+  // Mapbox times already include traffic. The estimate used before a route loads does not.
+  const traffic = route.source === 'mapbox' ? 1 : city.traffic[time];
+  const mins = route.freeMins * traffic * (monsoon ? 1.15 : 1) * (flooded.length ? 2.5 : 1) + (flooded.length ? 8 : 0);
   return { mins: Math.max(1, Math.round(mins)), flooded };
 }
 
@@ -89,13 +83,14 @@ export function rank(o: {
     const seen = { ...h, icu };
     const needs = EMERGENCIES[o.type].needs;
     const missing = needs.filter(([, ok]) => !ok(seen)).map(([name]) => name);
-    if (h.status === 'red') missing.push('Capacity (hospital reports full)');
+    if (h.status === 'red') missing.push('Space (hospital says it is full)');
     const clinical = Math.round((needs.filter(([, ok]) => ok(seen)).length / needs.length) * 100);
     const capacity = Math.round(
-      (Math.min(1, icu / 4) * 0.6 + Math.min(1, h.er / 4) * 0.2 + Math.min(1, h.vent / 4) * 0.2) *
+      (Math.min(1, icu / 3) * 0.6 + Math.min(1, h.er / 3) * 0.2 + Math.min(1, h.vent / 3) * 0.2) *
       (h.status === 'green' ? 1 : h.status === 'yellow' ? 0.6 : 0) * 100);
     const { mins, flooded } = etaFor(o.routes?.[h.id] ?? straightRoute(o.pickup, h), o.city, o.time, o.monsoon);
-    const etaScore = Math.max(0, Math.round(100 - mins * 2));
+    // Never flattens to zero, so a much longer drive always counts against a hospital.
+    const etaScore = Math.round(4500 / (45 + mins));
     const conf = confidence(ageMins);
     const score = Math.round((clinical * 0.4 + capacity * 0.3 + etaScore * 0.3) * conf * 10) / 10;
     return { h, eligible: missing.length === 0, missing, unverified, ageMins, distKm: km(o.pickup, h), eta: mins, flooded, clinical, capacity, etaScore, conf, score, icu };

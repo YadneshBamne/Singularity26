@@ -23,7 +23,7 @@ export default function Doors() {
             <div className="dr-side">
               <span className="m-shape-3" aria-hidden="true" />
               <dt className="m-text-3">Emergency room</dt>
-              <dd className="m-text-4">One tap readiness updates, live pre-alerts and a divert button when full.</dd>
+              <dd className="m-text-4">One tap readiness updates, live ambulance alerts and a send-elsewhere button when full.</dd>
             </div>
             <div className="dr-side">
               <span className="m-shape-4" aria-hidden="true" />

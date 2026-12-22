@@ -34,7 +34,7 @@ const mumbai: City = {
     { id: 'kurla', name: 'Kurla (LBS Marg)', lat: 19.0845, lng: 72.8862 },
     { id: 'andheri', name: 'Andheri (JVLR)', lat: 19.1225, lng: 72.8645 },
     { id: 'dadar', name: 'Dadar TT', lat: 19.0183, lng: 72.848 },
-    { id: 'sion-panvel', name: 'Sion-Panvel corridor', lat: 19.044, lng: 72.93 },
+    { id: 'sion-panvel', name: 'Sion-Panvel road', lat: 19.044, lng: 72.93 },
     { id: 'thane', name: 'Thane West', lat: 19.197, lng: 72.963 },
   ],
   // Simulated waterlogging polygons: [lat, lng]
@@ -44,14 +44,7 @@ const mumbai: City = {
     { name: 'Sion', points: [[19.05, 72.859], [19.05, 72.867], [19.0445, 72.867], [19.0445, 72.859]] },
     { name: 'Milan Subway', points: [[19.096, 72.839], [19.096, 72.845], [19.091, 72.845], [19.091, 72.839]] },
   ],
-  // Rough corridor lines used for peak-hour penalties
-  corridors: [
-    { name: 'WEH', points: [[19.055, 72.842], [19.1, 72.853], [19.15, 72.857], [19.2, 72.861]] },
-    { name: 'EEH', points: [[19.042, 72.872], [19.08, 72.905], [19.13, 72.935], [19.19, 72.965]] },
-    { name: 'LBS Marg', points: [[19.047, 72.864], [19.07, 72.88], [19.1, 72.915], [19.17, 72.945]] },
-    { name: 'JVLR', points: [[19.135, 72.855], [19.12, 72.89], [19.125, 72.93]] },
-    { name: 'Sion-Panvel', points: [[19.043, 72.865], [19.045, 72.92], [19.045, 72.98], [19.035, 73.03]] },
-  ],
+  // Only used for the estimate shown when Mapbox cannot be reached.
   traffic: { off: 1, morning: 1.45, evening: 1.7 },
 };
 

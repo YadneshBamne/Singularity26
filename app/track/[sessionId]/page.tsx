@@ -33,8 +33,8 @@ export default function Track() {
   return (
     <main className="ops grid place-items-center p-4">
       <div className="w-full max-w-sm">
-        {hospital ? <FamilyCard hospital={hospital} status={status} mins={mins} /> : <p className="text-center">No active trip for this link.</p>}
-        <p className="mt-3 text-center text-xs opacity-70">SwarnaPath demo · simulated · <a href="/command" className="text-neutral">Back to command view</a></p>
+        {hospital ? <FamilyCard hospital={hospital} status={status} mins={mins} /> : <p className="text-center">No ambulance trip for this link right now.</p>}
+        <p className="mt-3 text-center text-xs opacity-70">SwarnaPath practice demo · <a href="/command" className="text-primary">Back</a></p>
       </div>
     </main>
   );

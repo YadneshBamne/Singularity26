@@ -75,7 +75,7 @@ export default function Patients() {
               </div>
               <div className="pt-body">
                 <p className="pt-meta">
-                  <span className="m-text-3">Pre-alert</span>
+                  <span className="m-text-3">Hospital told</span>
                   <span className="m-text-4">00:03</span>
                 </p>
                 <p className="m-text">{"The emergency room gets condition, vitals and ETA."}</p>

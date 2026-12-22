@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: "SwarnaPath: golden-hour ambulance routing and hospital pre-alert, Mumbai",
+  title: "SwarnaPath: the right hospital and the fastest road for an ambulance, Mumbai",
   description: "Sends an ambulance to the hospital that can treat this patient right now and alerts it before arrival. Prototype with simulated readiness data.",
   generator: "8B Templates"
 };

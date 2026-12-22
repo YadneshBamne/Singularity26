@@ -20,7 +20,7 @@ export default function Faq() {
               <span className="m-text-3">What data leaves the ambulance?</span>
               <span className="m-shape-6 fq-sign" aria-hidden="true" />
             </summary>
-            <p className="m-text">{"A session ID, triage code, age bracket, vitals and ETA. No name, phone number or Aadhaar. It is set to be purged after 24 hours."}</p>
+            <p className="m-text">{"A case number, type of emergency, age group, vital signs and arrival time. No name, phone number or Aadhaar. It is set to be purged after 24 hours."}</p>
           </details>
           <details className="fq-item">
             <summary>
@@ -41,14 +41,14 @@ export default function Faq() {
               <span className="m-text-3">What if the network drops?</span>
               <span className="m-shape-6 fq-sign" aria-hidden="true" />
             </summary>
-            <p className="m-text">{"The cached route stays on screen and a short SMS carries the pre-alert."}</p>
+            <p className="m-text">{"The cached route stays on screen and a short text message tells the hospital."}</p>
           </details>
           <details className="fq-item">
             <summary>
               <span className="m-text-3">Is the data real?</span>
               <span className="m-shape-6 fq-sign" aria-hidden="true" />
             </summary>
-            <p className="m-text">{"Hospital names and locations and OpenStreetMap roads are real. Beds, specialists, hospital status and flood areas are simulated."}</p>
+            <p className="m-text">{"Hospital names and locations, roads and live traffic (from Mapbox) are real. Beds, specialists, hospital status and flood areas are simulated."}</p>
           </details>
         </div>
       </div>

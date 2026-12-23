@@ -1,15 +1,11 @@
 import GoldShader from '@/components/ui/GoldShader';
 import LoopSection from '@/components/ui/LoopSection';
 
-// Mostly the page cream, so the first screen reads as early light and the text stays clear.
-const SUNRISE = ['#f7efe2', '#ffd86b', '#f7efe2', '#f7bd39', '#fbe3a6'];
-
 /** opening: first screen: headline, two buttons, wide photo and floating shapes; second screen: four numbered steps of a visit on a gold arch (animation: scene:opening-door) */
 export default function Opening() {
   return (
     <LoopSection id="opening" data-8b-section="opening">
       <div className="op-first">
-        <div className="op-sunrise" aria-hidden="true"><GoldShader colors={SUNRISE} /></div>
         <div className="op-intro">
           <h1 className="m-text-2 op-title"><span className="op-title__line">Not the nearest.</span> <span className="op-title__line">The hospital that is ready.</span></h1>
           <p className="m-text op-lede">SwarnaPath sends a Mumbai ambulance to the hospital that can treat this patient right now, and warns that hospital before it arrives.</p>

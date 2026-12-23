@@ -2,7 +2,7 @@
 @layer template.sections {
 #navigation { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 18px var(--space-2); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
 #navigation[data-hidden="true"] { transform: translateY(-110%); }
-#navigation .nav__logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; padding: 8px 14px 8px 8px; border-radius: var(--radius-2); background: var(--color-1); text-decoration: none; }
+#navigation .nav__logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; padding: 8px 0; text-decoration: none; }
 #navigation .nav__mark { width: 42px; aspect-ratio: 1; margin: 0 -4px; background: url("/icon.svg") center / contain no-repeat; }
 #navigation .nav__word { display: grid; font-family: var(--font-1); font-size: 23px; font-weight: 500; line-height: .9; letter-spacing: -0.04em; }
 #navigation .nav__word span { font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: .01em; }

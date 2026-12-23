@@ -1,10 +1,12 @@
 import ContactForm from '@/components/ui/ContactForm';
+import GoldShader from '@/components/ui/GoldShader';
 
-/** contact: coral arch panel: address, phone, email, hours, photo and a visit request form (animation: scene:contact-arch) */
+/** contact: gold arch panel: address, phone, email, hours, photo and a visit request form (animation: scene:contact-arch) */
 export default function Contact() {
   return (
     <section id="contact" data-8b-section="contact">
       <div className="ct-panel">
+        <div className="ct-glow" aria-hidden="true"><GoldShader /></div>
         <div className="ct-head">
           <h2 className="m-text-2" data-8b-motion="rise" data-8b-split="lines">See it live.</h2>
           <p className="m-text">Pick where the ambulance is and what is wrong, then watch the match happen.</p>

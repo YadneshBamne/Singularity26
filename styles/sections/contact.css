@@ -1,7 +1,8 @@
 /* section:contact: from the HTML version's <style data-8b-part="section:contact"> block */
 @layer template.sections {
 #contact { padding: var(--space-1) var(--space-2) clamp(40px, 5vw, 72px); }
-#contact .ct-panel { position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(150px, 16vw, 230px) clamp(20px, 5vw, 72px) clamp(40px, 5vw, 72px); background: var(--color-5); color: var(--color-2); border-radius: 50% 50% var(--radius-1) var(--radius-1) / 300px 300px var(--radius-1) var(--radius-1); }
+#contact .ct-glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+#contact .ct-panel { isolation: isolate; position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(150px, 16vw, 230px) clamp(20px, 5vw, 72px) clamp(40px, 5vw, 72px); background: var(--color-5); color: var(--color-2); border-radius: 50% 50% var(--radius-1) var(--radius-1) / 300px 300px var(--radius-1) var(--radius-1); }
 #contact .ct-head { display: grid; justify-items: center; gap: 18px; text-align: center; margin-bottom: clamp(40px, 5vw, 64px); }
 #contact .ct-head .m-text { max-width: 46ch; }
 #contact .ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }

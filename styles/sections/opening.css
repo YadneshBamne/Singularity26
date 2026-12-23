@@ -24,7 +24,7 @@
 #opening .op-photo__in { aspect-ratio: 16 / 7.2; overflow: hidden; }
 #opening .op-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; transform: scale(1.08); }
 #opening .op-second { position: relative; display: grid; align-content: center; min-height: 100svh; margin-top: clamp(72px, 9vw, 128px); padding: clamp(150px, 15vw, 220px) var(--space-2) clamp(72px, 8vw, 112px); }
-#opening .op-door { position: absolute; inset: 0; z-index: 0; background: var(--color-5); border-radius: 50% 50% 0 0 / var(--door-ry) var(--door-ry) 0 0; }
+#opening .op-door { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #f5bb3a; border-radius: 50% 50% 0 0 / var(--door-ry) var(--door-ry) 0 0; }
 #opening .op-visit { position: relative; z-index: 3; width: min(100%, 1080px); margin: 0 auto; display: grid; justify-items: center; gap: clamp(36px, 4.5vw, 60px); text-align: center; }
 #opening .op-visit__title { max-width: 13ch; font-size: clamp(38px, 4.8vw, 72px); }
 #opening .op-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); width: 100%; text-align: left; }

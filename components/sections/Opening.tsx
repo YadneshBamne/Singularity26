@@ -1,3 +1,4 @@
+import GoldShader from '@/components/ui/GoldShader';
 import LoopSection from '@/components/ui/LoopSection';
 
 /** opening: first screen: headline, two buttons, wide photo and floating shapes; second screen: four numbered steps of a visit on a coral arch (animation: scene:opening-door) */
@@ -46,7 +47,7 @@ export default function Opening() {
         </figure>
       </div>
       <div className="op-second">
-        <div className="op-door" aria-hidden="true" />
+        <div className="op-door" aria-hidden="true"><GoldShader /></div>
         <div className="op-visit">
           <h2 className="m-text-2 op-visit__title">The golden hour, in four steps.</h2>
           <ol className="op-steps" data-8b-items=":scope > li" data-8b-fixed="4">

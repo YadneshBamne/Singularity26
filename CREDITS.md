@@ -1,6 +1,7 @@
 # Credits
 
 Design and motion kit: veterinary-website-template by 8B (MIT, see LICENSE). Font: Google Sans (SIL OFL 1.1).
+Moving gold shader: [Paper Shaders](https://github.com/paper-design/shaders) (Apache-2.0).
 
 Photos from Wikimedia Commons, each under the licence shown:
 

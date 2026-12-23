@@ -15,6 +15,20 @@
 @media (hover: hover) { #navigation .nav__toggle:hover .nav__bars i:first-child { transform: translateX(-4px); } #navigation .nav__toggle:hover .nav__bars i:last-child { transform: translateX(4px); } }
 #navigation .nav__sheet { position: fixed; inset: 0; z-index: 50; display: grid; align-content: space-between; gap: 32px; padding: 96px var(--space-2) 32px; background: var(--color-5); color: var(--color-2); }
 #navigation .nav__sheet[hidden] { display: none; }
+/* The menu slides in from the right and its items follow one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  #navigation .nav__sheet { transition: translate .6s cubic-bezier(.22, 1, .36, 1), display .6s allow-discrete; }
+  #navigation .nav__sheet[hidden] { translate: 100% 0; }
+  @starting-style { #navigation .nav__sheet:not([hidden]) { translate: 100% 0; } }
+  #navigation .nav__sheet:not([hidden]) :is(.nav__sheet-links a, .m-btn-3, .nav__close) { animation: nav-item-in .7s cubic-bezier(.22, 1, .36, 1) calc(.18s + var(--i, 0) * 70ms) both; }
+  #navigation .nav__sheet-links a:nth-child(2) { --i: 1; }
+  #navigation .nav__sheet-links a:nth-child(3) { --i: 2; }
+  #navigation .nav__sheet-links a:nth-child(4) { --i: 3; }
+  #navigation .nav__sheet-links a:nth-child(5) { --i: 4; }
+  #navigation .nav__sheet > .m-btn-3 { --i: 5; }
+  #navigation .nav__sheet > .nav__close { --i: 6; }
+  @keyframes nav-item-in { from { opacity: 0; translate: 56px 0; } }
+}
 #navigation .nav__sheet-links { display: grid; gap: 4px; }
 #navigation .nav__sheet-links a { font-family: var(--font-1); font-size: 40px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
 #navigation .nav__close { position: absolute; top: 18px; right: var(--space-2); }
